@@ -32,6 +32,10 @@ resource "google_storage_bucket" "blog_posts" {
 
   uniform_bucket_level_access = true
   public_access_prevention    = "inherited"
+
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "google_storage_bucket_iam_member" "blog_posts_public_read" {
